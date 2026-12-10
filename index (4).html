@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByeDPI Manager — Настройка обхода DPI и системные компоненты</title>
+<meta name="description" content="Инструкция по настройке ByeDPI Manager и ciadpi для Windows, Android, macOS, iOS/iPadOS, Linux и Sony VAIO Quick Web Access. Скачать .NET Framework, Windows Packet Filter и рабочие конфигурации.">
+<meta name="keywords" content="ByeDPI, ByeDPI Manager, ByeByeDPI, ciadpi, обход DPI, Windows Packet Filter, WinpkFilter, .NET Framework 4.8, настройка прокси SOCKS5">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://byedpimanager.xyz/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ByeDPI Manager — Настройка и компоненты для всех ОС">
+<meta property="og:description" content="Пошаговая настройка локального SOCKS5-прокси и DPI-обхода для Windows, Android, macOS, iOS, Linux и устаревших браузеров.">
+<meta property="og:url" content="https://byedpimanager.xyz/">
+<style>
+  * {
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: #0f1117;
+    color: #e6e8ef;
+    line-height: 1.55;
+    padding: 14px;
+  }
+  .container {
+    max-width: 940px;
+    margin: 0 auto;
+  }
+  .header {
+    background-color: #171b26;
+    border: 1px solid #262c3d;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 21px;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+  .header p {
+    font-size: 14px;
+    color: #9aa4bf;
+  }
+  .detect-box {
+    background-color: #141a29;
+    border: 1px solid #2b4c7e;
+    border-left: 4px solid #3b82f6;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 13px;
+  }
+  .detect-title {
+    font-weight: bold;
+    color: #60a5fa;
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+  .detect-meta {
+    color: #b0b9d0;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+  .tabs-bar {
+    margin-bottom: 14px;
+    font-size: 0;
+  }
+  .tab-btn {
+    display: inline-block;
+    vertical-align: top;
+    background-color: #171b26;
+    color: #b0b9d0;
+    border: 1px solid #262c3d;
+    border-radius: 7px;
+    padding: 10px 14px;
+    margin: 0 6px 6px 0;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    -webkit-tap-highlight-color: rgba(37, 99, 235, 0.3);
+  }
+  .tab-btn:hover {
+    background-color: #202636;
+    color: #ffffff;
+  }
+  .tab-btn.active {
+    background-color: #2563eb;
+    border-color: #3b82f6;
+    color: #ffffff;
+  }
+  .panel {
+    background-color: #171b26;
+    border: 1px solid #262c3d;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .panel h2 {
+    font-size: 18px;
+    color: #ffffff;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #262c3d;
+    padding-bottom: 8px;
+  }
+  .panel h3 {
+    font-size: 15px;
+    color: #93c5fd;
+    margin: 16px 0 8px 0;
+  }
+  .panel p {
+    font-size: 14px;
+    color: #cfd6e6;
+    margin-bottom: 10px;
+  }
+  .steps {
+    padding-left: 20px;
+    margin-bottom: 14px;
+  }
+  .steps li {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #dbe1f0;
+  }
+  .req-card {
+    background-color: #111520;
+    border: 1px solid #2a3247;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
+  }
+  .req-card-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #60a5fa;
+    margin-bottom: 6px;
+  }
+  .dl-link {
+    display: inline-block;
+    background-color: #1d4ed8;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 4px 6px 4px 0;
+    border: 1px solid #3b82f6;
+  }
+  .dl-link:hover {
+    background-color: #2563eb;
+  }
+  .code-block {
+    background-color: #0b0d12;
+    border: 1px solid #262c3d;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    color: #34d399;
+    margin: 8px 0 10px 0;
+    overflow-x: auto;
+    word-break: break-all;
+  }
+  .copy-btn {
+    display: inline-block;
+    background-color: #1f2937;
+    color: #e5e7eb;
+    border: 1px solid #374151;
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .copy-btn:hover {
+    background-color: #374151;
+  }
+  .note {
+    background-color: #1e1b14;
+    border: 1px solid #78350f;
+    border-left: 4px solid #f59e0b;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #fde68a;
+    margin-top: 10px;
+  }
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 18px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>ByeDPI Manager (byedpimanager.xyz)</h1>
+    <p>Локальный прокси и настройка DPI-обхода для Windows, Android, macOS, iOS/iPadOS, Linux и Sony VAIO Quick Web</p>
+  </div>
+
+  <div class="detect-box" id="detectBox">
+    <div class="detect-title" id="detectPlatform">Режим совместимости: выберите вашу систему ниже</div>
+    <div class="detect-meta" id="detectDetails">Все разделы доступны сразу ниже по странице или по нажатию на кнопки.</div>
+  </div>
+
+  <div class="tabs-bar" id="tabsBar">
+    <a href="#panel-windows" class="tab-btn" id="btn-windows" onclick="return selectTab('windows');">Windows</a>
+    <a href="#panel-android" class="tab-btn" id="btn-android" onclick="return selectTab('android');">Android</a>
+    <a href="#panel-macos" class="tab-btn" id="btn-macos" onclick="return selectTab('macos');">macOS (вкл. Touch)</a>
+    <a href="#panel-ios" class="tab-btn" id="btn-ios" onclick="return selectTab('ios');">iOS / iPadOS</a>
+    <a href="#panel-linux" class="tab-btn" id="btn-linux" onclick="return selectTab('linux');">Linux</a>
+    <a href="#panel-vaio" class="tab-btn" id="btn-vaio" onclick="return selectTab('vaio');">VAIO Quick Web / Legacy</a>
+  </div>
+
+  <!-- WINDOWS -->
+  <div class="panel" id="panel-windows">
+    <h2>Настройка для Windows (7 / 10 / 11)</h2>
+    <p>Для работы графической оболочки <strong>ByeDPI Manager</strong> и перехвата трафика программ (включая режим TUN / глобального проксирования) в Windows требуются системные библиотеки и драйвер фильтрации пакетов.</p>
+
+    <h3>Обязательные системные компоненты для Windows:</h3>
+
+    <div class="req-card">
+      <div class="req-card-title">1. Microsoft .NET Framework 4.8 (или .NET Desktop Runtime)</div>
+      <p>Необходим для запуска графического интерфейса <strong>ByeDPI Manager</strong> (особенно на <strong>Windows 7 SP1</strong> и чистых сборках Windows 10, где 4.8 не установлен по умолчанию).</p>
+      <a class="dl-link" href="https://dotnet.microsoft.com/ru-ru/download/dotnet-framework/net48" target="_blank" rel="noopener">Скачать .NET Framework 4.8 (Microsoft)</a>
+      <a class="dl-link" href="https://dotnet.microsoft.com/ru-ru/download/dotnet/8.0" target="_blank" rel="noopener">Скачать .NET 8 Desktop Runtime</a>
+    </div>
+
+    <div class="req-card">
+      <div class="req-card-title">2. Windows Packet Filter (WinpkFilter / ndisapi.dll)</div>
+      <p>Драйвер перехвата и фильтрации сетевых пакетов на уровне ядра Windows (NDIS). Нужен, чтобы <strong>ByeDPI Manager</strong> мог перенаправлять трафик всего ПК или отдельных программ без ручной настройки прокси в каждом приложении.</p>
+      <a class="dl-link" href="https://www.ntkernel.com/windows-packet-filter/" target="_blank" rel="noopener">Официальный сайт Windows Packet Filter (NT Kernel)</a>
+      <a class="dl-link" href="https://github.com/wiresock/ndisapi/releases" target="_blank" rel="noopener">Скачать WinpkFilter (GitHub Releases)</a>
+    </div>
+
+    <div class="req-card">
+      <div class="req-card-title">3. Microsoft Visual C++ Redistributable (2015–2022)</div>
+      <p>Требуется для работы нативных модулей фильтрации и прокси-движка (выбирайте x64 для 64-битной Windows или x86 для 32-битной).</p>
+      <a class="dl-link" href="https://aka.ms/vs/17/release/vc_redist.x64.exe" target="_blank" rel="noopener">Скачать VC++ x64</a>
+      <a class="dl-link" href="https://aka.ms/vs/17/release/vc_redist.x86.exe" target="_blank" rel="noopener">Скачать VC++ x86</a>
+    </div>
+
+    <h3>Пошаговый запуск:</h3>
+    <ol class="steps">
+      <li>Установите <strong>.NET Framework 4.8</strong>, <strong>Windows Packet Filter</strong> и <strong>Visual C++ Redistributable</strong>, после чего при необходимости перезагрузите ПК.</li>
+      <li>Распакуйте <strong>ByeDPI Manager</strong> в папку без русских букв и пробелов (например, <code>C:\ByeDPI</code>).</li>
+      <li>Запустите <code>ByeDPIManager.exe</code> от имени администратора (обязательно для работы Windows Packet Filter).</li>
+      <li>Включите перехват трафика или используйте локальный SOCKS5-прокси <code>127.0.0.1:1080</code>.</li>
+    </ol>
+
+    <h3>Базовая команда запуска консольного ciadpi.exe (без фейковых пакетов):</h3>
+    <div class="code-block" id="cmd-win">ciadpi.exe --ip 127.0.0.1 --port 1080 --split 1 --disorder 1 --auto=torst</div>
+    <button type="button" class="copy-btn" onclick="copyText('cmd-win', this)">Скопировать команду</button>
+
+    <div class="note">Для <strong>Windows 7</strong> убедитесь, что установлено обновление безопасности <strong>KB4474419</strong> (поддержка подписи драйверов SHA-2), иначе драйвер Windows Packet Filter не пройдёт проверку цифровой подписи.</div>
+  </div>
+
+  <!-- ANDROID -->
+  <div class="panel" id="panel-android">
+    <h2>Настройка для Android (включая Android 4.4 — Android 16+)</h2>
+    <p>На современных версиях Android используется приложение <strong>ByeByeDPI</strong> (режим VPN без root). На старых версиях (Android 4.x) — бинарный файл <code>ciadpi</code> через терминал и ручной HTTP/SOCKS прокси в Wi-Fi.</p>
+    <h3>Вариант 1: Android 5.0 — 16+ (ByeByeDPI)</h3>
+    <ol class="steps">
+      <li>Установите APK-файл <strong>ByeByeDPI</strong> (<code>io.github.romanvht.byedpi</code>).</li>
+      <li>Откройте настройки приложения и вставьте рабочую строку аргументов командной строки:</li>
+    </ol>
+    <div class="code-block" id="cmd-and-modern">--split 1 --disorder 3 --ttl 8 --fake -1</div>
+    <button type="button" class="copy-btn" onclick="copyText('cmd-and-modern', this)">Скопировать команду для ByeByeDPI</button>
+    <ol class="steps" start="3">
+      <li>Нажмите «Подключить» и подтвердите создание локального VPN-подключения.</li>
+    </ol>
+    <h3>Вариант 2: Старый Android 4.x (через терминал без root)</h3>
+    <ol class="steps">
+      <li>Поместите подходящий под архитектуру процессора (ARMv7) файл <code>ciadpi.bin</code> в папку <code>/storage/emulated/0/Download</code>.</li>
+      <li>Скопируйте его во внутреннюю директорию терминала, выдайте права на запуск и запустите на порту <code>1080</code>:</li>
+    </ol>
+    <div class="code-block" id="cmd-and">cp /storage/emulated/0/Download/ciadpi.bin ./ciadpi &amp;&amp; chmod 755 ./ciadpi &amp;&amp; ./ciadpi -i 127.0.0.1 -p 1080 -s 1 -d 1</div>
+    <button type="button" class="copy-btn" onclick="copyText('cmd-and', this)">Скопировать команду</button>
+    <div class="note">В свойствах текущей Wi-Fi сети выберите «Прокси: Вручную», укажите хост <strong>127.0.0.1</strong> и порт <strong>1080</strong>.</div>
+  </div>
+
+  <!-- MACOS -->
+  <div class="panel" id="panel-macos">
+    <h2>Настройка для macOS (Intel и Apple Silicon, вкл. Touch-модели)</h2>
+    <p>Инструкция для настольной <strong>macOS</strong> (включая MacBook с трекпадом/мышью и сенсорными экранами).</p>
+    <ol class="steps">
+      <li>Скачайте сборку <code>ciadpi</code> для macOS (<code>x86_64</code> или <code>arm64</code>) и откройте «Терминал».</li>
+      <li>Сделайте файл исполняемым и запустите локальный SOCKS5-прокси:</li>
+    </ol>
+    <div class="code-block" id="cmd-mac">chmod +x ./ciadpi &amp;&amp; ./ciadpi --ip 127.0.0.1 --port 1080 --split 1 --disorder 1 --auto=torst</div>
+    <button type="button" class="copy-btn" onclick="copyText('cmd-mac', this)">Скопировать команду</button>
+    <ol class="steps" start="3">
+      <li>Откройте «Системные настройки» → «Сеть» → выберите активное подключение → «Подробнее» → вкладка «Прокси».</li>
+      <li>Включите <strong>SOCKS-прокси</strong>, введите адрес <code>127.0.0.1</code> и порт <code>1080</code>, затем нажмите «ОК».</li>
+    </ol>
+  </div>
+
+  <!-- IOS / IPADOS -->
+  <div class="panel" id="panel-ios">
+    <h2>Настройка для iPhone (iOS) и iPad (iPadOS)</h2>
+    <p>На iOS и iPadOS сторонние фоновые бинарники ограничены системой, поэтому используется локальный сетевой туннель или общий прокси с другого устройства в вашей Wi-Fi сети.</p>
+    <ol class="steps">
+      <li>Запустите <strong>ByeDPI</strong> на ПК (Windows/macOS/Linux) или Android-смартфоне в той же Wi-Fi сети с привязкой ко всем интерфейсам (<code>--ip 0.0.0.0 --port 1080</code>).</li>
+      <li>На iPhone или iPad откройте «Настройки» → «Wi-Fi» → нажмите на значок <strong>(i)</strong> рядом с вашей сетью.</li>
+      <li>Пролистайте вниз до пункта «Настройка прокси» → выберите «Вручную» и укажите IP-адрес устройства с запущенным ByeDPI и порт <code>1080</code>.</li>
+    </ol>
+    <div class="note">Если Safari на iPad открывает десктопные версии сайтов, страница автоматически определяет iPadOS по отсутствию точного указателя мыши (pointer: fine) и мобильному GPU Apple.</div>
+  </div>
+
+  <!-- LINUX -->
+  <div class="panel" id="panel-linux">
+    <h2>Настройка для Linux (x86_64 / ARM)</h2>
+    <ol class="steps">
+      <li>Скачайте бинарный файл <code>ciadpi</code> под вашу архитектуру процессора.</li>
+      <li>Выдайте права на выполнение и запустите службу в терминале:</li>
+    </ol>
+    <div class="code-block" id="cmd-lin">chmod +x ./ciadpi &amp;&amp; ./ciadpi --ip 127.0.0.1 --port 1080 --split 1 --disorder 1 --auto=torst</div>
+    <button type="button" class="copy-btn" onclick="copyText('cmd-lin', this)">Скопировать команду</button>
+    <p>После запуска укажите SOCKS5-прокси <code>127.0.0.1:1080</code> в настройках сети рабочего стола или в параметрах браузера.</p>
+  </div>
+
+  <!-- SONY VAIO QUICK WEB / LEGACY -->
+  <div class="panel" id="panel-vaio">
+    <h2>Sony VAIO Quick Web Access / Старые браузеры</h2>
+    <p>Оболочка <strong>Sony VAIO Quick Web Access</strong> (кнопка <code>WEB</code>, на базе Splashtop / старого Linux WebKit) использует облегчённый встроенный браузер без современных API.</p>
+    <h3>Способ 1: Подключение через внешний прокси по Wi-Fi (рекомендуется)</h3>
+    <ol class="steps">
+      <li>Запустите <strong>ByeDPI</strong> на смартфоне или другом ПК в режиме раздачи в локальную сеть:</li>
+    </ol>
+    <div class="code-block" id="cmd-vaio">ciadpi --ip 0.0.0.0 --port 1080 --split 1 --disorder 1 --auto=torst</div>
+    <button type="button" class="copy-btn" onclick="copyText('cmd-vaio', this)">Скопировать команду</button>
+    <ol class="steps" start="2">
+      <li>В <strong>VAIO Quick Web Access</strong> откройте «Настройки» (Settings) → «Сеть» (Network) → «Прокси» (Proxy).</li>
+      <li>Включите ручную настройку прокси, впишите локальный IP-адрес телефона/ПК (например, <code>192.168.43.1</code> или <code>192.168.1.x</code>) и порт <code>1080</code>.</li>
+    </ol>
+    <h3>Способ 2: Запуск в основной ОС Windows на Sony VAIO</h3>
+    <p>Если вы загрузитесь в основную систему Windows на ноутбуке Sony VAIO, перейдите на вкладку <strong>Windows</strong> выше для локального запуска без второго устройства.</p>
+  </div>
+
+  <div class="footer">
+    byedpimanager.xyz &bull; Полная совместимость (ES5 / Legacy WebKit / Mobile Chrome / Safari / SEO Ready)
+  </div>
+</div>
+
+<script type="text/javascript">
+  function selectTab(tabId) {
+    var tabs = ['windows', 'android', 'macos', 'ios', 'linux', 'vaio'];
+    var i;
+    var found = false;
+    for (i = 0; i < tabs.length; i++) {
+      var panel = document.getElementById('panel-' + tabs[i]);
+      var btn = document.getElementById('btn-' + tabs[i]);
+      if (panel) {
+        if (tabs[i] === tabId) {
+          panel.style.display = 'block';
+          found = true;
+        } else {
+          panel.style.display = 'none';
+        }
+      }
+      if (btn) {
+        btn.className = (tabs[i] === tabId) ? 'tab-btn active' : 'tab-btn';
+      }
+    }
+    return !found;
+  }
+
+  function copyText(elementId, btnEl) {
+    var el = document.getElementById(elementId);
+    if (!el) return;
+    var text = el.innerText || el.textContent || '';
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        navigator.clipboard.writeText(text).then(function() {
+          showCopied(btnEl);
+        }, function() {
+          fallbackCopy(text, btnEl);
+        });
+        return;
+      } catch (e) {}
+    }
+    fallbackCopy(text, btnEl);
+  }
+
+  function fallbackCopy(text, btnEl) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showCopied(btnEl);
+    } catch (e) {
+      alert('Скопируйте команду вручную:
+' + text);
+    }
+  }
+
+  function showCopied(btnEl) {
+    if (!btnEl) return;
+    var oldText = btnEl.innerHTML;
+    btnEl.innerHTML = 'Скопировано!';
+    setTimeout(function() {
+      btnEl.innerHTML = oldText;
+    }, 1500);
+  }
+
+  function getWebGLRendererSafe() {
+    var gl = null;
+    var canvas = null;
+    try {
+      canvas = document.createElement('canvas');
+      gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+      if (!gl) return 'Недоступен';
+      var debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
+      if (debugInfo) {
+        var renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+        if (renderer) return String(renderer);
+      }
+      var baseRenderer = gl.getParameter(gl.RENDERER);
+      return baseRenderer ? String(baseRenderer) : 'Базовый WebGL';
+    } catch (e) {
+      return 'Ограничен браузером';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function detectEnvironment() {
+    var ua = '';
+    var platform = '';
+    var maxTouch = 0;
+    var hasFinePointer = false;
+    var screenInfo = '';
+    var gpu = '';
+
+    try { ua = navigator.userAgent || ''; } catch (e) {}
+    try { platform = navigator.platform || ''; } catch (e) {}
+    try { maxTouch = navigator.maxTouchPoints || 0; } catch (e) {}
+
+    try {
+      if (window.matchMedia) {
+        hasFinePointer = window.matchMedia('(pointer: fine)').matches;
+      }
+    } catch (e) {
+      hasFinePointer = false;
+    }
+
+    try {
+      if (window.screen && window.screen.width && window.screen.height) {
+        screenInfo = window.screen.width + 'x' + window.screen.height;
+      }
+    } catch (e) {}
+
+    gpu = getWebGLRendererSafe();
+
+    var uaLow = ua.toLowerCase();
+    var platLow = platform.toLowerCase();
+
+    var detectedTab = 'windows';
+    var detectedName = 'Неизвестная ОС (выбрана вкладка по умолчанию)';
+
+    if (uaLow.indexOf('splashtop') !== -1 || uaLow.indexOf('quickweb') !== -1 || uaLow.indexOf('vaio') !== -1) {
+      detectedTab = 'vaio';
+      detectedName = 'Sony VAIO Quick Web Access (Splashtop / Legacy WebKit)';
+    }
+    else if (uaLow.indexOf('android') !== -1 || platLow.indexOf('armv') !== -1 || platLow.indexOf('aarch64') !== -1) {
+      detectedTab = 'android';
+      var andVer = ua.match(/Android\s+([0-9\.]+)/i);
+      detectedName = 'Android' + (andVer && andVer[1] ? ' ' + andVer[1] : '') + ' (Mobile)';
+    }
+    else if (uaLow.indexOf('iphone') !== -1 || uaLow.indexOf('ipad') !== -1 || uaLow.indexOf('ipod') !== -1) {
+      detectedTab = 'ios';
+      detectedName = (uaLow.indexOf('ipad') !== -1) ? 'iPadOS (Safari / Mobile)' : 'iOS (iPhone)';
+    }
+    else if (uaLow.indexOf('macintosh') !== -1 || platLow.indexOf('mac') !== -1) {
+      var gpuLow = gpu.toLowerCase();
+      var isAppleMobileGpu = (gpuLow.indexOf('apple a') !== -1);
+      if (maxTouch > 1 && !hasFinePointer && (isAppleMobileGpu || gpuLow.indexOf('apple gpu') !== -1)) {
+        detectedTab = 'ios';
+        detectedName = 'iPadOS (режим десктопного сайта)';
+      } else {
+        detectedTab = 'macos';
+        detectedName = (maxTouch > 0) ? 'macOS (Mac с сенсорным экраном / тачпадом)' : 'macOS';
+      }
+    }
+    else if (uaLow.indexOf('windows') !== -1 || platLow.indexOf('win') !== -1) {
+      detectedTab = 'windows';
+      if (uaLow.indexOf('windows nt 6.1') !== -1) {
+        detectedName = 'Windows 7';
+      } else if (uaLow.indexOf('windows nt 10.0') !== -1) {
+        detectedName = 'Windows 10 / 11';
+      } else {
+        detectedName = 'Windows';
+      }
+    }
+    else if (uaLow.indexOf('linux') !== -1 || platLow.indexOf('linux') !== -1) {
+      detectedTab = 'linux';
+      detectedName = 'Linux';
+    }
+
+    var titleEl = document.getElementById('detectPlatform');
+    var detailsEl = document.getElementById('detectDetails');
+
+    if (titleEl) {
+      titleEl.innerHTML = 'Определённая система: ' + detectedName;
+    }
+    if (detailsEl) {
+      var shortUa = ua.length > 140 ? ua.substring(0, 140) + '...' : ua;
+      detailsEl.innerHTML =
+        '<strong>GPU / Fingerprint:</strong> ' + escapeHtml(gpu) +
+        (screenInfo ? ' &bull; <strong>Экран:</strong> ' + escapeHtml(screenInfo) : '') +
+        ' &bull; <strong>TouchPoints:</strong> ' + maxTouch +
+        '<br><strong>User-Agent:</strong> ' + escapeHtml(shortUa || 'Не передан');
+    }
+
+    selectTab(detectedTab);
+  }
+
+  try {
+    detectEnvironment();
+  } catch (err) {
+    var titleEl = document.getElementById('detectPlatform');
+    if (titleEl) {
+      titleEl.innerHTML = 'Определённая система: Режим ручного выбора';
+    }
+  }
+</script>
+</body>
+</html>
